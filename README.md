@@ -6,8 +6,10 @@ A collection of beginner SQL practice queries using a MySQL employee database.
 
 - [`Assignment 1 Sql.sql`](Assignment%201%20Sql.sql) - creates the `companydb` database, adds an `Employees` table, inserts 30 records, and provides 20 query exercises.
 - [`Assignment2 SQL.sql`](Assignment2%20SQL.sql) - creates the `mydb` database, adds an `Employees` table, inserts 25 records, and provides 20 aggregate, string, sorting, and grouping exercises.
+- [`Assignment3 SQL.sql`](Assignment3%20SQL.sql) - creates the `Employees2` table in `mydb`, inserts 20 records, and provides 15 aggregate, date, sorting, and grouping exercises.
 - [`Assignment_1_Photos/`](Assignment_1_Photos/) - screenshots associated with Assignment 1.
 - [`Assignment_2_Photos/`](Assignment_2_Photos/) - screenshots associated with Assignment 2.
+- [`Assignment_3_Photos/`](Assignment_3_Photos/) - screenshots associated with Assignment 3.
 
 ## Database Setup
 
@@ -131,3 +133,63 @@ GROUP BY Department;
 | ![Assignment 2 screenshot 13](Assignment_2_Photos/Screenshot%202026-12-21%20121745.png) | ![Assignment 2 screenshot 14](Assignment_2_Photos/Screenshot%202026-12-21%20121943.png) |
 | ![Assignment 2 screenshot 15](Assignment_2_Photos/Screenshot%202026-12-21%20122152.png) | ![Assignment 2 screenshot 16](Assignment_2_Photos/Screenshot%202026-12-21%20123338.png) |
 | ![Assignment 2 screenshot 17](Assignment_2_Photos/Screenshot%202026-12-21%20123621.png) | ![Assignment 2 screenshot 18](Assignment_2_Photos/Screenshot%202026-12-21%20124221.png) |
+
+## Assignment 3
+
+Assignment 3 uses the `mydb` database and an `Employees2` table containing 20 employee records.
+
+### Employee Table
+
+| Column | Type | Description |
+| --- | --- | --- |
+| `Employeeid` | `INT` | Primary key for each employee |
+| `Employeename` | `VARCHAR(50)` | Employee name |
+| `Department` | `VARCHAR(30)` | Department name |
+| `Salary` | `DECIMAL(10,2)` | Employee salary |
+| `Joining_date` | `DATE` | Employee joining date |
+| `Date_of_birth` | `DATE` | Employee date of birth |
+| `City` | `VARCHAR(30)` | City of employment |
+| `Bonus` | `DECIMAL(10,2)` | Employee bonus; may be `NULL` |
+
+### Topics Practiced
+
+- Calculating department totals and averages with `SUM()` and `AVG()`
+- Counting department employees with `COUNT()`
+- Finding department salaries with `MIN()` and `MAX()`
+- Sorting records with `ORDER BY`
+- Working with dates using `YEAR()`, `MONTH()`, `CURDATE()`, and `DATEDIFF()`
+- Rounding values with `FLOOR()` and `CEIL()`
+- Filtering `NULL` and non-`NULL` values
+- Grouping and sorting aggregated results with `GROUP BY` and `ORDER BY`
+
+### Example Queries
+
+Find the average salary in each department:
+
+```sql
+SELECT Department,
+       AVG(Salary) AS Average_Salary
+FROM Employees2
+GROUP BY Department;
+```
+
+Calculate how many days each employee has worked:
+
+```sql
+SELECT Employeename,
+       DATEDIFF(CURDATE(), Joining_date) AS Working_days
+FROM Employees2;
+```
+
+### Assignment 3 Screenshots
+
+| Screenshot | Screenshot |
+| --- | --- |
+| ![Assignment 3 screenshot 1](Assignment_3_Photos/Screenshot%202026-12-22%20113101.png) | ![Assignment 3 screenshot 2](Assignment_3_Photos/Screenshot%202026-12-22%20113515.png) |
+| ![Assignment 3 screenshot 3](Assignment_3_Photos/Screenshot%202026-12-22%20114420.png) | ![Assignment 3 screenshot 4](Assignment_3_Photos/Screenshot%202026-12-22%20115152.png) |
+| ![Assignment 3 screenshot 5](Assignment_3_Photos/Screenshot%202026-12-22%20115840.png) | ![Assignment 3 screenshot 6](Assignment_3_Photos/Screenshot%202026-12-22%20120212.png) |
+| ![Assignment 3 screenshot 7](Assignment_3_Photos/Screenshot%202026-12-22%20120958.png) | ![Assignment 3 screenshot 8](Assignment_3_Photos/Screenshot%202026-12-22%20121354.png) |
+| ![Assignment 3 screenshot 9](Assignment_3_Photos/Screenshot%202026-12-22%20121520.png) | ![Assignment 3 screenshot 10](Assignment_3_Photos/Screenshot%202026-12-22%20123609.png) |
+| ![Assignment 3 screenshot 11](Assignment_3_Photos/Screenshot%202026-12-22%20123915.png) | ![Assignment 3 screenshot 12](Assignment_3_Photos/Screenshot%202026-12-22%20130132.png) |
+| ![Assignment 3 screenshot 13](Assignment_3_Photos/Screenshot%202026-12-22%20130515.png) | ![Assignment 3 screenshot 14](Assignment_3_Photos/Screenshot%202026-12-22%20130643.png) |
+| ![Assignment 3 screenshot 15](Assignment_3_Photos/Screenshot%202026-12-22%20131348.png) |
