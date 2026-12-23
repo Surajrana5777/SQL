@@ -7,9 +7,11 @@ A collection of beginner SQL practice queries using a MySQL employee database.
 - [`Assignment 1 Sql.sql`](Assignment%201%20Sql.sql) - creates the `companydb` database, adds an `Employees` table, inserts 30 records, and provides 20 query exercises.
 - [`Assignment2 SQL.sql`](Assignment2%20SQL.sql) - creates the `mydb` database, adds an `Employees` table, inserts 25 records, and provides 20 aggregate, string, sorting, and grouping exercises.
 - [`Assignment3 SQL.sql`](Assignment3%20SQL.sql) - creates the `Employees2` table in `mydb`, inserts 20 records, and provides 15 aggregate, date, sorting, and grouping exercises.
+- [`Assignment4 SQL.sql`](Assignment4%20SQL.sql) - creates the `Schooldb` database with `Students` and `Courses` tables and provides 10 JOIN exercises.
 - [`Assignment_1_Photos/`](Assignment_1_Photos/) - screenshots associated with Assignment 1.
 - [`Assignment_2_Photos/`](Assignment_2_Photos/) - screenshots associated with Assignment 2.
 - [`Assignment_3_Photos/`](Assignment_3_Photos/) - screenshots associated with Assignment 3.
+- [`Assignment_4_Photos/`](Assignment_4_Photos/) - screenshots associated with Assignment 4.
 
 ## Database Setup
 
@@ -67,6 +69,12 @@ SELECT Emp_name AS Employee_Name,
 FROM Employees
 WHERE Department = 'IT';
 ```
+
+### Assignment 1 Screenshots
+
+| Screenshot | Screenshot |
+| --- | --- |
+| ![Assignment 1 screenshot 1](Assignment_1_Photos/Screenshot%202026-12-18%20204852.png) | ![Assignment 1 screenshot 2](Assignment_1_Photos/Screenshot%202026-12-18%20205319.png) |
 
 ## Assignment 2
 
@@ -193,3 +201,66 @@ FROM Employees2;
 | ![Assignment 3 screenshot 11](Assignment_3_Photos/Screenshot%202026-12-22%20123915.png) | ![Assignment 3 screenshot 12](Assignment_3_Photos/Screenshot%202026-12-22%20130132.png) |
 | ![Assignment 3 screenshot 13](Assignment_3_Photos/Screenshot%202026-12-22%20130515.png) | ![Assignment 3 screenshot 14](Assignment_3_Photos/Screenshot%202026-12-22%20130643.png) |
 | ![Assignment 3 screenshot 15](Assignment_3_Photos/Screenshot%202026-12-22%20131348.png) |
+
+## Assignment 4
+
+Assignment 4 uses the `Schooldb` database and contains `Students` and `Courses` tables.
+
+### Student Table
+
+| Column | Type | Description |
+| --- | --- | --- |
+| `Student_id` | `INT` | Primary key for each student |
+| `Student_name` | `VARCHAR(30)` | Student name |
+| `City` | `VARCHAR(30)` | Student city |
+| `Course_id` | `INT` | ID of the course selected by the student; may be `NULL` |
+
+### Course Table
+
+| Column | Type | Description |
+| --- | --- | --- |
+| `CourseID` | `INT` | Primary key for each course |
+| `CourseName` | `VARCHAR(50)` | Course name |
+| `Fees` | `INT` | Course fee |
+
+### Topics Practiced
+
+- Joining tables with `INNER JOIN`
+- Returning unmatched rows with `LEFT JOIN`
+- Returning unmatched courses with `RIGHT JOIN`
+- Selecting student and course details
+- Finding students without courses using `LEFT JOIN` and `IS NULL`
+- Finding courses without students using `RIGHT JOIN` and `IS NULL`
+
+### Example Queries
+
+Display student names along with their course names:
+
+```sql
+SELECT Students.Student_name,
+       Courses.CourseName
+FROM Students
+INNER JOIN Courses
+ON Students.Course_id = Courses.CourseID;
+```
+
+Find students who have not enrolled in a course:
+
+```sql
+SELECT Students.Student_id,
+       Students.Student_name,
+       Courses.CourseName
+FROM Students
+LEFT JOIN Courses
+ON Students.Course_id = Courses.CourseID
+WHERE Courses.CourseID IS NULL;
+```
+
+### Assignment 4 Screenshots
+
+| Screenshot | Screenshot |
+| --- | --- |
+| ![Assignment 4 screenshot 1](Assignment_4_Photos/Screenshot%202026-12-23%20115524.png) | ![Assignment 4 screenshot 2](Assignment_4_Photos/Screenshot%202026-12-23%20120906.png) |
+| ![Assignment 4 screenshot 3](Assignment_4_Photos/Screenshot%202026-12-23%20121341.png) | ![Assignment 4 screenshot 4](Assignment_4_Photos/Screenshot%202026-12-23%20211245.png) |
+| ![Assignment 4 screenshot 5](Assignment_4_Photos/Screenshot%202026-12-23%20212106.png) | ![Assignment 4 screenshot 6](Assignment_4_Photos/Screenshot%202026-12-23%20213033.png) |
+| ![Assignment 4 screenshot 7](Assignment_4_Photos/Screenshot%202026-12-23%20213518.png) | ![Assignment 4 screenshot 8](Assignment_4_Photos/Screenshot%202026-12-23%20213541.png) |
