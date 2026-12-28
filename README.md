@@ -8,10 +8,12 @@ A collection of beginner SQL practice queries using a MySQL employee database.
 - [`Assignment2 SQL.sql`](Assignment2%20SQL.sql) - creates the `mydb` database, adds an `Employees` table, inserts 25 records, and provides 20 aggregate, string, sorting, and grouping exercises.
 - [`Assignment3 SQL.sql`](Assignment3%20SQL.sql) - creates the `Employees2` table in `mydb`, inserts 20 records, and provides 15 aggregate, date, sorting, and grouping exercises.
 - [`Assignment4 SQL.sql`](Assignment4%20SQL.sql) - creates the `Schooldb` database with `Students` and `Courses` tables and provides 10 JOIN exercises.
+- [`Assignment5 SQL.sql`](Assignment5%20SQL.sql) - creates the `MyCompanyDB` database with an `Employees` table and provides 10 `CASE` and CTE exercises.
 - [`Assignment_1_Photos/`](Assignment_1_Photos/) - screenshots associated with Assignment 1.
 - [`Assignment_2_Photos/`](Assignment_2_Photos/) - screenshots associated with Assignment 2.
 - [`Assignment_3_Photos/`](Assignment_3_Photos/) - screenshots associated with Assignment 3.
 - [`Assignment_4_Photos/`](Assignment_4_Photos/) - screenshots associated with Assignment 4.
+- [`Assignment_5_Photos/`](Assignment_5_Photos/) - screenshots associated with Assignment 5.
 
 ## Database Setup
 
@@ -264,3 +266,64 @@ WHERE Courses.CourseID IS NULL;
 | ![Assignment 4 screenshot 3](Assignment_4_Photos/Screenshot%202026-12-23%20121341.png) | ![Assignment 4 screenshot 4](Assignment_4_Photos/Screenshot%202026-12-23%20211245.png) |
 | ![Assignment 4 screenshot 5](Assignment_4_Photos/Screenshot%202026-12-23%20212106.png) | ![Assignment 4 screenshot 6](Assignment_4_Photos/Screenshot%202026-12-23%20213033.png) |
 | ![Assignment 4 screenshot 7](Assignment_4_Photos/Screenshot%202026-12-23%20213518.png) | ![Assignment 4 screenshot 8](Assignment_4_Photos/Screenshot%202026-12-23%20213541.png) |
+
+## Assignment 5
+
+Assignment 5 uses the `MyCompanyDB` database and an `Employees` table containing 20 employee records.
+
+### Employee Table
+
+| Column | Type | Description |
+| --- | --- | --- |
+| `EmployeeID` | `INT` | Primary key for each employee |
+| `EmployeeName` | `VARCHAR(50)` | Employee name |
+| `Department` | `VARCHAR(30)` | Employee department |
+| `Salary` | `INT` | Employee salary |
+| `Age` | `INT` | Employee age |
+| `City` | `VARCHAR(30)` | Employee city |
+| `JoiningDate` | `DATE` | Employee joining date |
+
+### Topics Practiced
+
+- Categorizing values with `CASE`
+- Assigning salary ranges and salary categories
+- Classifying employees by age
+- Mapping departments to descriptive labels
+- Creating bonus and performance categories
+- Defining common table expressions with `WITH`
+- Filtering and grouping records inside CTEs
+- Selecting the highest-paid employees with `ORDER BY` and `LIMIT`
+
+### Example Queries
+
+Categorize employees according to their salary:
+
+```sql
+SELECT EmployeeName,
+       Salary,
+       CASE
+           WHEN Salary > 50000 THEN 'High Salary'
+           WHEN Salary BETWEEN 30000 AND 50000 THEN 'Medium Salary'
+           ELSE 'Low Salary'
+       END AS Salary_Category
+FROM Employees;
+```
+
+Create a CTE that returns employees earning more than 50,000:
+
+```sql
+WITH HighSalary AS (
+    SELECT *
+    FROM Employees
+    WHERE Salary > 50000
+)
+SELECT *
+FROM HighSalary;
+```
+
+### Assignment 5 Screenshots
+
+| Screenshot | Screenshot |
+| --- | --- |
+| ![Assignment 5 screenshot 1](Assignment_5_Photos/Screenshot%202026-12-28%20104332.png) | ![Assignment 5 screenshot 2](Assignment_5_Photos/Screenshot%202026-12-28%20104455.png) |
+| ![Assignment 5 screenshot 3](Assignment_5_Photos/Screenshot%202026-12-28%20104715.png) | ![Assignment 5 screenshot 4](Assignment_5_Photos/Screenshot%202026-12-28%20104819.png) |
