@@ -9,11 +9,13 @@ A collection of beginner SQL practice queries using a MySQL employee database.
 - [`Assignment3 SQL.sql`](Assignment3%20SQL.sql) - creates the `Employees2` table in `mydb`, inserts 20 records, and provides 15 aggregate, date, sorting, and grouping exercises.
 - [`Assignment4 SQL.sql`](Assignment4%20SQL.sql) - creates the `Schooldb` database with `Students` and `Courses` tables and provides 10 JOIN exercises.
 - [`Assignment5 SQL.sql`](Assignment5%20SQL.sql) - creates the `MyCompanyDB` database with an `Employees` table and provides 10 `CASE` and CTE exercises.
+- [`Assignment6 SQL.sql`](Assignment6%20SQL.sql) - creates the `SQL_Window_Assignment` database with an `Employees` table and provides SQL window-function and view exercises.
 - [`Assignment_1_Photos/`](Assignment_1_Photos/) - screenshots associated with Assignment 1.
 - [`Assignment_2_Photos/`](Assignment_2_Photos/) - screenshots associated with Assignment 2.
 - [`Assignment_3_Photos/`](Assignment_3_Photos/) - screenshots associated with Assignment 3.
 - [`Assignment_4_Photos/`](Assignment_4_Photos/) - screenshots associated with Assignment 4.
 - [`Assignment_5_Photos/`](Assignment_5_Photos/) - screenshots associated with Assignment 5.
+- [`Assignment_6_Photos/`](Assignment_6_Photos/) - screenshots associated with Assignment 6.
 
 ## Database Setup
 
@@ -327,3 +329,62 @@ FROM HighSalary;
 | --- | --- |
 | ![Assignment 5 screenshot 1](Assignment_5_Photos/Screenshot%202026-12-28%20104332.png) | ![Assignment 5 screenshot 2](Assignment_5_Photos/Screenshot%202026-12-28%20104455.png) |
 | ![Assignment 5 screenshot 3](Assignment_5_Photos/Screenshot%202026-12-28%20104715.png) | ![Assignment 5 screenshot 4](Assignment_5_Photos/Screenshot%202026-12-28%20104819.png) |
+
+## Assignment 6
+
+Assignment 6 uses the `SQL_Window_Assignment` database and an `Employees` table containing 25 employee records.
+
+### Employee Table
+
+| Column | Type | Description |
+| --- | --- | --- |
+| `EmployeeID` | `INT` | Primary key for each employee |
+| `EmployeeName` | `VARCHAR(100)` | Employee name |
+| `Department` | `VARCHAR(50)` | Employee department |
+| `Age` | `INT` | Employee age |
+| `Salary` | `DECIMAL(10,2)` | Employee salary |
+| `City` | `VARCHAR(50)` | Employee city |
+
+### Topics Practiced
+
+- Calculating values across result sets with `AVG() OVER()` and `SUM() OVER()`
+- Calculating department averages with `AVG() OVER(PARTITION BY Department)`
+- Ranking employees with `RANK() OVER(ORDER BY Salary DESC)`
+- Creating department-specific salary ranks with `RANK() OVER(PARTITION BY Department ORDER BY Salary DESC)`
+- Creating views with `CREATE VIEW`
+- Filtering view data using `WHERE`
+- Selecting data from views
+
+### Example Queries
+
+Display each employee's department and salary along with the average salary for that department:
+
+```sql
+SELECT
+    EmployeeName,
+    Department,
+    Salary,
+    AVG(Salary) OVER(
+        PARTITION BY Department
+    ) AS DepartmentAverageSalary
+FROM Employees;
+```
+
+Create a view containing employees older than 40:
+
+```sql
+CREATE VIEW SeniorEmployees AS
+SELECT *
+FROM Employees
+WHERE Age > 40;
+
+SELECT * FROM SeniorEmployees;
+```
+
+### Assignment 6 Screenshots
+
+| Screenshot | Screenshot |
+| --- | --- |
+| ![Assignment 6 screenshot 1](Assignment_6_Photos/Screenshot%202026-12-29%20105100.png) | ![Assignment 6 screenshot 2](Assignment_6_Photos/Screenshot%202026-12-29%20105324.png) |
+| ![Assignment 6 screenshot 3](Assignment_6_Photos/Screenshot%202026-12-29%20105633.png) | ![Assignment 6 screenshot 4](Assignment_6_Photos/Screenshot%202026-12-29%20105814.png) |
+| ![Assignment 6 screenshot 5](Assignment_6_Photos/Screenshot%202026-12-29%20110823.png) |  |
