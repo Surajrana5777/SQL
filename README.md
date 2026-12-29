@@ -10,12 +10,14 @@ A collection of beginner SQL practice queries using a MySQL employee database.
 - [`Assignment4 SQL.sql`](Assignment4%20SQL.sql) - creates the `Schooldb` database with `Students` and `Courses` tables and provides 10 JOIN exercises.
 - [`Assignment5 SQL.sql`](Assignment5%20SQL.sql) - creates the `MyCompanyDB` database with an `Employees` table and provides 10 `CASE` and CTE exercises.
 - [`Assignment6 SQL.sql`](Assignment6%20SQL.sql) - creates the `SQL_Window_Assignment` database with an `Employees` table and provides SQL window-function and view exercises.
+- [`Assignment7 SQL.sql`](Assignment7%20SQL.sql) - creates the `InstituteDB` database and demonstrates student record insertion, updates, and deletion.
 - [`Assignment_1_Photos/`](Assignment_1_Photos/) - screenshots associated with Assignment 1.
 - [`Assignment_2_Photos/`](Assignment_2_Photos/) - screenshots associated with Assignment 2.
 - [`Assignment_3_Photos/`](Assignment_3_Photos/) - screenshots associated with Assignment 3.
 - [`Assignment_4_Photos/`](Assignment_4_Photos/) - screenshots associated with Assignment 4.
 - [`Assignment_5_Photos/`](Assignment_5_Photos/) - screenshots associated with Assignment 5.
 - [`Assignment_6_Photos/`](Assignment_6_Photos/) - screenshots associated with Assignment 6.
+- [`Assignment_7_Photos/`](Assignment_7_Photos/) - screenshots associated with Assignment 7.
 
 ## Database Setup
 
@@ -388,3 +390,63 @@ SELECT * FROM SeniorEmployees;
 | ![Assignment 6 screenshot 1](Assignment_6_Photos/Screenshot%202026-12-29%20105100.png) | ![Assignment 6 screenshot 2](Assignment_6_Photos/Screenshot%202026-12-29%20105324.png) |
 | ![Assignment 6 screenshot 3](Assignment_6_Photos/Screenshot%202026-12-29%20105633.png) | ![Assignment 6 screenshot 4](Assignment_6_Photos/Screenshot%202026-12-29%20105814.png) |
 | ![Assignment 6 screenshot 5](Assignment_6_Photos/Screenshot%202026-12-29%20110823.png) |  |
+
+## Assignment 7
+
+Assignment 7 uses the `InstituteDB` database and a `Students` table for practicing record insertion and modification.
+
+### Student Table
+
+| Column | Type | Description |
+| --- | --- | --- |
+| `StudentID` | `INT` | Primary key for each student |
+| `StudentName` | `VARCHAR(100)` | Student name |
+| `Age` | `INT` | Student age |
+| `Course` | `VARCHAR(100)` | Course selected by the student |
+| `City` | `VARCHAR(50)` | Student city |
+| `Fees` | `DECIMAL(10,2)` | Course fee |
+
+### Topics Practiced
+
+- Creating databases with `CREATE DATABASE`
+- Selecting a database with `USE`
+- Creating a primary-key table with `CREATE TABLE`
+- Inserting single and multiple records with `INSERT INTO`
+- Displaying records with `SELECT`
+- Updating column values with `UPDATE`
+- Applying percentage-based fee increases
+- Deleting individual and grouped records with `DELETE`
+- Verifying changes after insert, update, and delete operations
+
+### Example Queries
+
+Insert a single student record:
+
+```sql
+INSERT INTO Students
+(StudentID, StudentName, Age, Course, City, Fees)
+VALUES
+(1, 'Rahul Sharma', 22, 'Python', 'Mohali', 15000);
+```
+
+Increase the fees for all Web Development students by 10 percent:
+
+```sql
+UPDATE Students
+SET Fees = Fees * 1.10
+WHERE Course = 'Web Development';
+```
+
+Delete all Python course records:
+
+```sql
+DELETE FROM Students
+WHERE Course = 'Python';
+```
+
+### Assignment 7 Screenshots
+
+| Screenshot | Screenshot |
+| --- | --- |
+| ![Assignment 7 screenshot 1](Assignment_7_Photos/Screenshot%202026-12-29%20113951.png) | ![Assignment 7 screenshot 2](Assignment_7_Photos/Screenshot%202026-12-29%20114134.png) |
+| ![Assignment 7 screenshot 3](Assignment_7_Photos/Screenshot%202026-12-29%20114150.png) |  |
